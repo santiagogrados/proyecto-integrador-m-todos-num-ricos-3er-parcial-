@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Primer Parcial - Métodos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+      margin: 0;
+      padding: 1rem;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    #tituloMetodo {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+    .btn-metodo {
+      margin: 0.3rem;
+    }
+    .imagenes-metodo {
+      display: none;
+      margin-top: 2rem;
+    }
+    .imagenes-metodo.active {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .imagenes-metodo img {
+      width: 180px;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .imagenes-metodo img:hover {
+      transform: scale(1.05);
+    }
+    #modalImagen {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+    }
+    #modalImagen img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 8px;
+    }
+    #cerrarModal {
+      position: fixed;
+      top: 20px;
+      right: 30px;
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      z-index: 10000;
+    }
+    #cerrarModal:hover {
+      color: #ccc;
+    }
+    .btn-regresar {
+      display: block;
+      margin: 3rem auto 0;
+      width: fit-content;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Primer Parcial</h1>
+  <div id="tituloMetodo"></div>
+
+
+
+  <div id="metodo1" class="imagenes-metodo">
+    <img src="1_1.jpeg" alt="1_1" />
+    <img src="1_2.jpeg" alt="1_2" />
+    <img src="1_3.jpeg" alt="1_3" />
+    <img src="1_4.jpeg" alt="1_4" />
+    <img src="1_5.jpeg" alt="1_5" />
+    <img src="1_6.png" alt="1_6" />
+  </div>
+  <div id="metodo2" class="imagenes-metodo">
+    <img src="2_1.jpeg" alt="2_1" />
+    <img src="2_2.jpeg" alt="2_2" />
+    <img src="2_3.jpeg" alt="2_3" />
+    <img src="2_4.jpeg" alt="2_4" />
+    <img src="2_5.jpeg" alt="2_5" />
+    <img src="2_6.png" alt="2_6" />
+  </div>
+  <div id="metodo3" class="imagenes-metodo">
+    <img src="3_1.jpeg" alt="3_1" />
+    <img src="3_2.jpeg" alt="3_2" />
+    <img src="3_3.jpeg" alt="3_3" />
+    <img src="3_4.jpeg" alt="3_4" />
+    <img src="3_5.png" alt="3_5" />
+  </div>
+  <div id="metodo4" class="imagenes-metodo">
+    <img src="4_1.jpeg" alt="4_1" />
+    <img src="4_2.jpeg" alt="4_2" />
+    <img src="4_3.jpeg" alt="4_3" />
+    <img src="4_4.jpeg" alt="4_4" />
+    <img src="4_6.png" alt="4_6" />
+  </div>
+  <div id="metodo5" class="imagenes-metodo">
+    <img src="5_1.jpeg" alt="5_1" />
+    <img src="5_2.jpeg" alt="5_2" />
+    <img src="5_3.jpeg" alt="5_3" />
+    <img src="5_4.jpeg" alt="5_4" />
+    <img src="5_5.jpeg" alt="5_5" />
+  </div>
+
+  <a href="index.html" class="btn btn-secondary btn-regresar">Volver al Menú Principal</a>
+
+  <div id="modalImagen">
+    <button id="cerrarModal">×</button>
+    <img src="" alt="Imagen ampliada" />
+  </div>
+
+  <script>
+    const botonesMetodo = document.querySelectorAll('.btn-metodo');
+    const imagenesMetodos = document.querySelectorAll('.imagenes-metodo');
+    const tituloMetodo = document.getElementById('tituloMetodo');
+
+    const titulos = {
+      1: 'Método 1 - Método de Bisección o intervalo medio',
+      2: 'Método 2 - Método Newton - Raphson',
+      3: 'Método 3 - Método Secante',
+      4: 'Método 4 - Método Punto fijo',
+      5: 'Método 5 - Método de Gauss y Gauss Jordan'
+    };
+
+    function mostrarMetodo(metodo) {
+      imagenesMetodos.forEach(div => div.classList.remove('active'));
+      const divMetodo = document.getElementById('metodo' + metodo);
+      if (divMetodo) {
+        divMetodo.classList.add('active');
+        tituloMetodo.textContent = titulos[metodo] || '';
+      }
+    }
+
+    botonesMetodo.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const metodo = btn.getAttribute('data-metodo');
+        mostrarMetodo(metodo);
+      });
+    });
+
+    document.querySelectorAll('.imagenes-metodo img').forEach(img => {
+      img.addEventListener('click', () => {
+        document.getElementById('modalImagen').style.display = 'flex';
+        document.querySelector('#modalImagen img').src = img.src;
+        document.querySelector('#modalImagen img').alt = img.alt;
+      });
+    });
+
+    document.getElementById('cerrarModal').addEventListener('click', () => {
+      document.getElementById('modalImagen').style.display = 'none';
+      document.querySelector('#modalImagen img').src = '';
+    });
+
+    document.getElementById('modalImagen').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('modalImagen')) {
+        document.getElementById('modalImagen').style.display = 'none';
+        document.querySelector('#modalImagen img').src = '';
+      }
+    });
+
+    // Leer método desde la URL al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const metodo = params.get('metodo');
+      if (metodo) {
+        mostrarMetodo(metodo);
+      }
+    });
+  </script>
+</body>
+</html>
+
+
